@@ -1,7 +1,8 @@
-## Agri-Energy Connect by Nikhile Reddy(ST10338305)
+## Agri-Energy Connect by Nikhile Reddy(ST10338305)##
 Github link: https://github.com/VCWVL/prog7311-part-2-ST10338305.git
 
 Agri-Energy Connect is a progressive initiative aimed at bridging the gap between agriculture and sustainable green energy solutions in South Africa. Developed by Nikhile Reddy, this platform utilizes an MVC architecture to promote eco-conscious farming practices and provides a digital space for both farmers and green energy providers.
+
 -----------------------------------------------------------------------------------------
 ## Table of Contents
 
