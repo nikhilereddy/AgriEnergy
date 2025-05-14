@@ -79,10 +79,9 @@ Make sure the following tools are installed:
 Clone the GitHub repository:
 
 
----bash git clone https://github.com/VCWVL/prog7311-part-2-ST10338305.git
+git clone https://github.com/VCWVL/prog7311-part-2-ST10338305.git
 cd prog7311-part-2-ST10338305
 code .
----bash
 -----------------------------------------------------------------------------------------
 ## System Functionalities and User Roles
 # Farmers:
@@ -234,7 +233,7 @@ Provides insights into commonly used tools and frameworks, including .NET and Vi
 <link href="https://stackpath.bootstrapcdn.com/bootstrap/5.1.3/css/bootstrap.min.css" rel = "stylesheet" >
  <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.1.3/js/bootstrap.bundle.min.js" ></script>
 
-Links to images used:
+## Links to images used:
 https://graphicsfamily.com/wp-content/uploads/edd/2021/08/Free-Farm-Logo-Vector-Agriculture-Logo-Template-PNG-Transparent.png
 https://images.unsplash.com/photo-1471193945509-9ad0617afabf?q=80&w=1770&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
 https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?q=80&w=1770&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
