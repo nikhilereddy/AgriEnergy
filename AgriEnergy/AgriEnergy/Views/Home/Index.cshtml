@@ -1,0 +1,157 @@
+﻿@model IEnumerable<AgriEnergy.Models.Category>
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <br />
+    <br />
+    <br />
+
+    <h1><strong>AGRI-ENERGY CONNECT</strong></h1>
+    <h4>Creating a Sustainable future</h4>
+  
+</div>
+
+@if (ViewBag.IsLoggedIn)
+{
+    <form asp-action="LogOut" asp-controller="Auth" method="post">
+        <button type="submit" class="btn btn-danger logout-button">Log Out</button>
+    </form>
+}
+<br />
+<br />
+<br />
+<br />
+<div class="container">
+    <div class="row">
+        <div class="col-md-4">
+            <h2>Green Update</h2>
+            <div class="card card-hover">
+                <div id="carouselWhat" class="carousel slide" data-bs-ride="carousel" data-bs-interval="2700">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img src="https://images.unsplash.com/photo-1471193945509-9ad0617afabf?q=80&w=1770&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="d-block w-100" alt="What Image 1">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?q=80&w=1770&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="d-block w-100" alt="What Image 2">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://images.unsplash.com/photo-1596733430284-f7437764b1a9?q=80&w=1770&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="d-block w-100" alt="What Image 3">
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Crop Varieties</h5>
+                    <p class="card-text">Explore a wide range of crop varieties suitable for different climates and soil types.</p>
+                    <a href="/About/Index" class="btn btn-primary">Explore</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Stick Figure Character -->
+<img src="https://media0.giphy.com/media/4mTO1D0c9KInVphkSy/giphy.gif?cid=6c09b952q77oxc03f17fyxrebjr5jtz78jp9mrhmlg2buwou&ep=v1_internal_gif_by_id&rid=giphy.gif&ct=s"
+     id="stickFigure"
+     style="position: fixed; bottom: 20px; left: 20px; width: 60px; cursor: pointer; z-index: 999;" 
+     alt="Click Me!">
+
+<!-- Become a Member Card -->
+<div id="memberCard" class="card card-hover animate__animated d-none"
+     style="position: fixed; bottom: 100px; right: 50px; width: 300px; z-index: 1000;">
+    <div class="card-body">
+        <h5 class="card-title">Welcome to AgriEnergy</h5>
+        <p class="card-text">A member of AgriEnergy — continue your journey with us.</p>
+        <a href="/Auth/Signin" class="btn btn-primary">Login</a>
+    </div>
+</div>
+
+
+<style>
+            h1 {
+            color: #4FA577;
+                font-size: 80px;
+                font-weight: bold;
+            }
+
+            h4 {
+                color: #4FA577;
+                font-weight: bold;
+            }
+
+            #memberCard {
+    background-color: #fff;
+    border: 2px solid #4FA577;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    padding: 20px;
+}
+
+#stickFigure:hover {
+    transform: scale(1.1);
+}
+
+
+            body {
+            background-image: url('https://wallpaperaccess.com/full/803470.jpg');
+                background-position: 300px top; 
+                background-repeat: no-repeat; 
+                background-size: 1650px 950px; 
+                background-attachment: fixed; 
+            }
+
+            .btn-primary {
+            background-color: #4FA577;
+                width: 150px;
+            }
+
+                .btn-primary:hover {
+                    transform: translateY(-5px);
+                background-color: #4FA577;
+                }
+
+    .logout-button {
+        position: fixed;
+        top: 34px; 
+        right: 130px; 
+        z-index: 1000;
+    }
+           
+</style>
+
+
+<link href="https://stackpath.bootstrapcdn.com/bootstrap/5.1.3/css/bootstrap.min.css" rel = "stylesheet" >
+ <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.1.3/js/bootstrap.bundle.min.js" ></script>
+
+<script>
+    const stickFigure = document.getElementById("stickFigure");
+    const memberCard = document.getElementById("memberCard");
+
+    // Running and standing image URLs
+    const runningGif = "https://media0.giphy.com/media/4mTO1D0c9KInVphkSy/giphy.gif?cid=6c09b952q77oxc03f17fyxrebjr5jtz78jp9mrhmlg2buwou&ep=v1_internal_gif_by_id&rid=giphy.gif&ct=s"; // Replace with your preferred running animation
+    const standingImg = "https://media.tenor.com/K2Wh1nPzugsAAAAj/stickman-dance.gif";
+
+    stickFigure.addEventListener("click", function () {
+        // Switch to running image
+        stickFigure.src = runningGif;
+
+        // Animate stick figure running
+        stickFigure.style.transition = "left 2s linear";
+        stickFigure.style.left = "70%";
+
+        setTimeout(() => {
+            // Show member card
+            memberCard.classList.remove("d-none");
+            memberCard.classList.add("animate__fadeInUp");
+
+            // Switch to standing image
+            stickFigure.src = standingImg;
+
+            // Optional: small visual reaction
+            stickFigure.style.transform = "rotate(0deg)";
+        }, 2000);
+    });
+</script>
+

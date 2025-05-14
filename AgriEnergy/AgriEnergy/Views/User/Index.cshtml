@@ -1,0 +1,78 @@
+﻿@model IEnumerable<AgriEnergy.Models.User>
+
+@{
+    ViewData["Title"] = "Our Suppliers";
+}
+
+<!-- Inline styles or move to a .css file for better management -->
+<style>
+    h1 {
+        font-size: 48px;
+        font-weight: 700;
+        color: #FFA500; /* Dark orange */
+        text-align: center;
+        margin-top: 60px;
+        margin-bottom: 10px;
+    }
+
+    h5 {
+        text-align: center;
+        color: #555;
+        margin-bottom: 40px;
+    }
+
+    .card {
+        transition: transform 0.2s ease-in-out, box-shadow 0.3s;
+        border: none;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+    }
+
+    .card:hover {
+        transform: scale(1.03);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    .card-title {
+        font-size: 22px;
+        font-weight: 600;
+        color: #2E8B57; /* Dark green */
+    }
+
+    .btn-view {
+        background-color: #28a745;
+        color: white;
+        border-radius: 30px;
+        font-weight: 500;
+        padding: 8px 16px;
+        text-decoration: none;
+        transition: background-color 0.2s;
+    }
+
+    .btn-view:hover {
+        background-color: #218838;
+        text-decoration: none;
+        color: white;
+    }
+</style>
+
+<h1>Our Farmers</h1>
+<h5>Click on a farmer's name to view their products</h5>
+
+<div class="container">
+    <div class="row">
+        @foreach (var farmer in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 text-center p-4">
+                    <i class="fas fa-tractor fa-3x text-success mb-3"></i>
+                    <div class="card-body">
+                        <h5 class="card-title">@farmer.Name</h5>
+                        <a asp-action="FarmerDetails" asp-controller="Product" asp-route-id="@farmer.UserId" class="btn btn-view mt-3">View Products</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

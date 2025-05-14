@@ -1,0 +1,83 @@
+﻿@model IEnumerable<AgriEnergy.Models.Category>
+
+@{
+    ViewData["Title"] = "Our Categories";
+}
+
+<style>
+    /* Page Title */
+    h1 {
+        color: #FF8C00;         /* Dark orange */
+        font-weight: 700;
+        font-size: 48px;
+        text-align: center;
+        margin: 60px 0 30px;
+    }
+
+    /* Grid container */
+    .category-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+        padding: 0 20px 60px;
+    }
+
+    /* Category Card */
+    .category-card {
+        position: relative;
+        width: 280px;
+        height: 200px;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+        background-size: cover;
+        background-position: center;
+        color: #fff;
+        text-decoration: none;
+    }
+    .category-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+
+    /* Dark overlay for text contrast */
+    .category-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0,0,0,0.4);
+    }
+
+    /* Card body */
+    .category-card .card-body {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        padding: 15px;
+        z-index: 1;
+        text-align: center;
+    }
+    .category-card .card-title {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 600;
+        text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+    }
+</style>
+
+<h1>Our Categories</h1>
+
+<div class="category-grid">
+    @foreach (var item in Model)
+    {
+        <a asp-action="Details" asp-controller="Category" asp-route-id="@item.CategoryId"
+           class="category-card"
+           style="background-image:url('@item.ImageUrl')">
+            <div class="card-body">
+                <h5 class="card-title">@item.CategoryName</h5>
+            </div>
+        </a>
+    }
+</div>
