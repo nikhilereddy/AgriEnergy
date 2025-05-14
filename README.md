@@ -64,7 +64,9 @@ AgriEnergy is a web-based system built using ASP.NET Core that supports farmers 
 
 ---------------------------------------------------------------------------------
 
-🟢 Setup Instructions
+
+
+## 🟢 Setup Instructions
 
 ### 1. **Required Tools**
 Make sure the following tools are installed:
@@ -74,7 +76,7 @@ Make sure the following tools are installed:
 - ✅ [SQL Server](https://www.microsoft.com/en-us/sql-server)
 - ✅ [Entity Framework Core CLI](https://learn.microsoft.com/en-us/ef/core/cli/dotnet)
 
-### 2. **Getting Started**
+## 2. **Getting Started**
 
 #### 📦 Clone the Repository
 Clone the GitHub repository:
